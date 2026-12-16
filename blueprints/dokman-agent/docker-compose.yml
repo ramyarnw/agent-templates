@@ -1,26 +1,20 @@
 services:
   dokman-agent:
-    # Signed multi-platform index digest from an approved Dokman release.
-    # Keep it identical to DOKMAN_AGENT_IMAGE_DIGEST below: the agent reports
-    # that value to Dokman, which only accepts digests it has approved.
-    image: nativewit/dokman-agent@sha256:133d311223bb8a30fa25cad65a37f8b73e83472b7bf55a2543b1cc4ad522685d
+    image: "nativewit/dokman-agent@${DOKMAN_AGENT_IMAGE_DIGEST:?Copy the stable image digest from Dokman docs}"
     restart: unless-stopped
     user: node
+    read_only: true
     cap_drop:
       - ALL
     security_opt:
       - no-new-privileges:true
     environment:
-      DOKMAN_AGENT_IMAGE_DIGEST: sha256:133d311223bb8a30fa25cad65a37f8b73e83472b7bf55a2543b1cc4ad522685d
-      DOKMAN_API_URL: ${DOKMAN_API_URL:-https://dev-app.dokman.dev/api}
-      DOKPLOY_URL: ${DOKPLOY_URL:?Set DOKPLOY_URL to the Dokploy this agent should manage}
-    # The agent is outbound-only and publishes no port, so it reaches the
-    # Dokploy on this host through the host gateway.
+      DOKMAN_AGENT_IMAGE_DIGEST: "${DOKMAN_AGENT_IMAGE_DIGEST:?Copy the stable image digest at https://dokman-docs.web.app/ under Get agent digest}"
+      DOKMAN_API_URL: https://app.dokman.dev/api
+      DOKPLOY_URL: "${DOKPLOY_URL:-http://host.docker.internal:3000}"
     extra_hosts:
       - host.docker.internal:host-gateway
     volumes:
-      # Agent identity (agentId and agentSecret). Deleting it forces re-pairing.
       - dokman-agent-data:/data
-
 volumes:
-  dokman-agent-data:
+  dokman-agent-data: {}
