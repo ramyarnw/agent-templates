@@ -1,0 +1,17 @@
+# The agent only makes outbound connections to Dokman, so it publishes no port
+# and needs no domain. Pair it after the first start: open the service logs to
+# read the QR code, agent ID and pairing code, then choose "Private network" in
+# the Dokman app.
+
+[config]
+domains = []
+mounts = []
+
+[config.env]
+# Dokploy this agent relays to. The default reaches the Dokploy on this same
+# server through the host gateway; use the Tailscale or LAN address, or the
+# public URL, when Dokploy runs elsewhere or its port 3000 is not published.
+DOKPLOY_URL = "http://host.docker.internal:3000"
+# Dokman API the agent registers with. This is the development environment,
+# matching the release pinned in docker-compose.yml; switch both together.
+DOKMAN_API_URL = "https://dev-app.dokman.dev/api"
