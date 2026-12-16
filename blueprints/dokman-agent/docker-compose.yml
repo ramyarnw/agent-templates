@@ -1,0 +1,20 @@
+services:
+  dokman-agent:
+    image: "nativewit/dokman-agent@${DOKMAN_AGENT_IMAGE_DIGEST:?Copy the stable image digest from Dokman docs}"
+    restart: unless-stopped
+    user: node
+    read_only: true
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    environment:
+      DOKMAN_AGENT_IMAGE_DIGEST: "${DOKMAN_AGENT_IMAGE_DIGEST:?Copy the stable image digest at https://dokman-docs.web.app/ under Get agent digest}"
+      DOKMAN_API_URL: https://app.dokman.dev/api
+      DOKPLOY_URL: "${DOKPLOY_URL:-http://host.docker.internal:3000}"
+    extra_hosts:
+      - host.docker.internal:host-gateway
+    volumes:
+      - dokman-agent-data:/data
+volumes:
+  dokman-agent-data: {}

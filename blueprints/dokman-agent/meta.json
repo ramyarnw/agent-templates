@@ -1,0 +1,20 @@
+{
+  "id": "dokman-agent",
+  "name": "Dokman Agent",
+  "version": "0.1.0",
+  "description": "Self-hosted Dokman Agent that securely connects your private infrastructure to the Dokman app for remote Dokploy management.",
+  "logo": "dokman.svg",
+  "links": {
+    "github": "",
+    "website": "https://dokman.dev",
+    "docs": ""
+  },
+  "tags": [
+    "dokman",
+    "dokploy",
+    "agent",
+    "self-hosted",
+    "deployment",
+    "infrastructure"
+  ]
+}
